@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TabVault</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+              <path d="M12 2.6 20.39 7.3V16.7L12 21.4 3.61 16.7V7.3Z M12 12V2.6 M12 12 3.61 16.7 M12 12 20.39 16.7"/>
+            </svg>
+          </span>
+          <h1>TABVAULT</h1>
+        </div>
+        <div class="header-meta">
+          <span id="countBadge" class="count-badge">0 SAVED</span>
+          <button id="addBtn" class="add-btn" type="button" title="Save current tab" aria-label="Save current tab">+</button>
+        </div>
+      </header>
+
+      <section class="bottom-controls">
+              <button id="importBtn" class="bottom-btn" type="button" aria-label="Import saved tabs">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <path d="M7 8l5-5 5 5" />
+                  <path d="M12 3v12" />
+                </svg>
+                <span>IMPORT</span>
+              </button>
+              <button id="exportBtn" class="bottom-btn" type="button" aria-label="Export saved tabs">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <path d="M7 8l5-5 5 5" />
+                  <path d="M12 3v12" />
+                </svg>
+                <span>EXPORT</span>
+              </button>
+              <button id="clearAllBtn" class="bottom-btn" type="button" aria-label="Clear all saved tabs">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M9 4h6l1 2h4v2H4V6h4l1-2" />
+                  <path d="M8 11v7M12 11v7M16 11v7" />
+                  <path d="M7 8h10l-1 12H8L7 8Z" />
+                </svg>
+                <span>CLEAR</span>
+              </button>
+              <button id="bmacBtn" class="bottom-btn bmac-btn" type="button" aria-label="Buy me a coffee">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 9h13v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z" />
+                  <path d="M17 10h2.2a2.4 2.4 0 0 1 0 4.8H17" />
+                  <path d="M8 2.5c-.7 1 .7 1.8 0 3M12 2.5c-.7 1 .7 1.8 0 3" />
+                </svg>
+                <span>BUYMEACOFFEE</span>
+              </button>
+              <div class="help-wrap">
+                <button class="help-btn" type="button" aria-label="About developer">
+                  <svg class="btn-icon dev-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M8 9 4 12l4 3" />
+                    <path d="M16 9l4 3-4 3" />
+                    <path d="m14 5-4 14" />
+                  </svg>
+                  <span>DEV</span>
+                </button>
+                <div class="credit-tooltip" role="tooltip">
+                  <strong>Developed by Hristiyan Maverov</strong>
+                </section>
+<section class="search-wrap" aria-label="Search saved tabs">
+        <input id="searchInput" type="search" placeholder="Search saved tabs" autocomplete="off" />
+      </section>
+        </div>
+      </div>
+
+      <p id="status" class="status" role="status"></p>
+      <section id="list" class="list" aria-label="Saved tabs"></section>
+      <input id="importInput" type="file" accept=".json" hidden />
+    </main>
+
+    <template id="itemTemplate">
+      <article class="card">
+        <button class="open-area" type="button" title="Open in new tab">
+          <img class="favicon" alt="" />
+          <div class="meta">
+            <h2 class="title"></h2>
+            <p class="host"></p>
+          </div>
+        </button>
+
+        <button class="delete-btn" type="button" title="Remove saved tab" aria-label="Remove saved tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 4h6l1 2h4v2H4V6h4l1-2Zm1 6v7m4-7v7M8 20h8a1 1 0 0 0 1-1V8H7v11a1 1 0 0 0 1 1Z" />
+          </svg>
+        </button>
+      </article>
+    </template>
+
+
+
+    <script src="popup.js"></script>
+  </body>
+</html>
